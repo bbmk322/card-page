@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>请在浏览器中打开</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px 40px;
+            color: #333333;
+        }
+        .arrow-guide {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 120px;
+            margin-bottom: 30px;
+        }
+        .arrow-line {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 150px;
+            height: 100px;
+        }
+        .arrow-line path {
+            fill: none;
+            stroke: #1677ff;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+        .arrow-head {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-left: 15px solid #1677ff;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        .circle {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #1677ff;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        .guide-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .guide-text p {
+            font-size: 24px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .guide-text .blue-text {
+            color: #1677ff;
+        }
+        .phone-mockup {
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 40px;
+        }
+        .phone {
+            background-color: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .phone-screen {
+            background-color: #f3f4f6;
+            border-radius: 20px;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        .phone-top-bar {
+            height: 60px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+        }
+        .phone-options {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            padding: 15px 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .option-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-icon.browser {
+            background-color: #1677ff;
+            color: #fff;
+        }
+        .phone-bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .bottom-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            color: #666;
+        }
+        .bottom-option-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #e5e7eb;
+            border-radius: 5px;
+        }
+        .copy-section {
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+        .copy-url {
+            background-color: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .copy-btn {
+            background-color: #1677ff;
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+        }
+        .copy-btn:active {
+            background-color: #0d5cb3;
+        }
+        .copy-tip {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="arrow-guide">
+        <svg class="arrow-line" viewBox="0 0 150 100">
+            <path d="M 10 80 Q 100 10 140 20" />
+        </svg>
+        <div class="arrow-head"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="guide-text">
+        <p>点击右上角 <strong>•••</strong></p >
+        <p>选择在 <span class="blue-text">浏览器</span> 打开</p >
+    </div>
+
+    <div class="phone-mockup">
+        <div class="phone">
+            <div class="phone-screen">
+                <div class="phone-top-bar">
+                    <span>请在浏览器中打开链接</span>
+                </div>
+                <div class="phone-options">
+                    <div class="option-item">
+                        <div class="option-icon" style="background:#4cd964;"></div>
+                        <span>转发给朋友</span>
+                    </div>
+                    <div class="option-item">
+                        <div class="option-icon" style="background:#ff9500;"></div>
+                        <span>分享到朋友圈</span>
+                    </div>
+                    <div class="option-item">
+                        <div class="option-icon" style="background:#ff3b30;"></div>
+                        <span>收藏</span>
+                    </div>
+                    <div class="option-item">
+                        <div class="option-icon browser">🌐</div>
+                        <span>浏览器</span>
+                    </div>
+                </div>
+                <div class="phone-bottom-bar">
+                    <div class="bottom-option">
+                        <div class="bottom-option-icon"></div>
+                        <span>复制链接</span>
+                    </div>
+                    <div class="bottom-option">
+                        <div class="bottom-option-icon"></div>
+                        <span>调整字体</span>
+                    </div>
+                    <div class="bottom-option">
+                        <div class="bottom-option-icon"></div>
+                        <span>阅读模式</span>
+                    </div>
+                    <div class="bottom-option">
+                        <div class="bottom-option-icon"></div>
+                        <span>刷新</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copy-section">
+        <div class="copy-url" id="targetUrl">https://my.86hk.vip/#/pages/micro_store/index?agent_id=a9f1e998de7e93f02210db56129c38e0</div>
+        <button class="copy-btn" id="copyBtn">复制链接，去浏览器打开</button>
+        <p class="copy-tip" id="copyTip">复制后，在浏览器粘贴即可访问</p >
+    </div>
+
+    <script>
+        const TARGET_URL = "https://my.86hk.vip/#/pages/micro_store/index?agent_id=a9f1e998de7e93f02210db56129c38e0";
+        document.getElementById('targetUrl').textContent = TARGET_URL;
+
+        const copyBtn = document.getElementById('copyBtn');
+        const copyTip = document.getElementById('copyTip');
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(TARGET_URL);
+                copyBtn.textContent = "已复制成功！";
+                copyTip.textContent = "链接已复制，打开浏览器粘贴即可";
+                setTimeout(() => {
+                    copyBtn.textContent = "复制链接，去浏览器打开";
+                    copyTip.textContent = "复制后，在浏览器粘贴即可访问";
+                }, 3000);
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = TARGET_URL;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                copyBtn.textContent = "已复制成功！";
+                copyTip.textContent = "链接已复制，打开浏览器粘贴即可";
+                setTimeout(() => {
+                    copyBtn.textContent = "复制链接，去浏览器打开";
+                    copyTip.textContent = "复制后，在浏览器粘贴即可访问";
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
